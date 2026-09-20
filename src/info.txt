@@ -1,0 +1,2 @@
+طلب الموقع بالاحداثيات
+https://api.aladhan.com/v1/timings/12-09-2026?latitude=27.87&longitude=-0.29&method=3
