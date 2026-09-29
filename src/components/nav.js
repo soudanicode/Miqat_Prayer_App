@@ -4,6 +4,7 @@ import { reducerContext } from "../reducers/main-reducer";
 import MenuIcon from "@mui/icons-material/Menu";
 import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
 import { Button } from "@mui/base/Button";
+import { TodayWeatherCard } from "./body-components/card-time-components/display";
 
 import PersonPinCircleSharpIcon from "@mui/icons-material/PersonPinCircleSharp";
 
@@ -12,7 +13,7 @@ export default function Nav() {
 
   return (
     <>
-      <div className="nav-bar flex justify-evenly  items-center z-50 relative ">
+      <div className="nav-bar flex justify-evenly  items-center z-50 !pt-2 relative ">
         <div className="city-show-card  !w-fit">
           <Button
             className="btn flex gap-2 items-center !pl-2 cursor-pointer "
@@ -31,10 +32,9 @@ export default function Nav() {
           <span className="text">
             <DragIndicatorIcon />
           </span>
-
           <span className="gregorian">11 جويلية 2026</span>
         </div>
-        <MenuIcon className="text-yellow-500 cursor-pointer " />
+        <TodayWeatherCard/>
       </div>
     </>
   );

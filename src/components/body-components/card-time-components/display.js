@@ -4,14 +4,11 @@ import Badge from "@mui/material/Badge";
 export function TodayWeatherCard() {
   return (
     <>
-      <div className="glass-card w-[150px] h-[80px]  grid items-center justify-center relative !mt-20">
-        <div
-          className="weather_icon absolute top-[-12px] left-0 
-        "
-        >
-          <div className="cloud h-6 bg-slate-300 "></div>
+      <div className="  flex  !mr-2 !rounded-md relative !p-1">
+        <div className="icon_weather justify-center content-center  w-fit">
+          <i className="fa-solid fa-cloud text-yellow-500 text-xl"></i>
         </div>
-        <span className="max_min_degre "></span>
+        <p className="number  font-bold flex  w-fit h-fit absolute -top-2 z-30 -right-5.5" >23°</p>
       </div>
     </>
   );
