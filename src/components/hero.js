@@ -9,9 +9,11 @@ import { reducerContext } from "../reducers/main-reducer";
 export default function Hero() {
   const { isShowPopup, setShowpopup } = React.useContext(reducerContext);
   return (
-    <div className="hero  flex  flex-col gap-3 relative bg-cover hero !mx-auto !my-auto  !p-2 bg-linear-to-r from-slate-500 to-slate-400 w-3xl h-[80%]  ">
-      <img src="/vecteezy_corn.png " alt="vectore corner"  className="z-[1000] absolute w-25 top-0 left-0"/>
-      <img src="/vecteezy_corn.png " alt="vectore corner"  className="z-[1000] absolute w-25 top-0 right-0 rotate-90" />
+    <div className="hero bg-img flex  flex-col gap-3 relative bg-cover hero !mx-auto !my-auto  !p-2 bg-linear-to-r from-slate-500 to-slate-400 w-3xl h-[98svh] justify-center ">
+      <img src="/vecteezy_corn.png " alt="vectore corner"  className="z-[1000] absolute w-20 top-0 left-0"/>
+      <img src="/vecteezy_corn.png " alt="vectore corner"  className="z-[1000] absolute w-20 top-0 right-0 rotate-90" />
+      <img src="/vecteezy_corn.png " alt="vectore corner"  className="z-[1000] absolute w-20 bottom-0 right-0 rotate-180" />
+      <img src="/vecteezy_corn.png " alt="vectore corner"  className="z-[1000] absolute w-20 bottom-0 left-0 -rotate-90" />
       <div
         className={
           "popup-location absolute hidden   top-0 right-0 w-full h-full justify-center items-center  z-40"
@@ -19,7 +21,7 @@ export default function Hero() {
       >
         <LocationDialog />
       </div>
-      <div className="overlay absolute w-full h-full top-0 left-0 bg-black opacity-75"></div>
+      <div className="overlay absolute w-full h-full top-0 left-0 bg-[#000000] opacity-75"></div>
       <Nav></Nav>
       <Body></Body>
     </div>

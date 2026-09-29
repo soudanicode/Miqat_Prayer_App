@@ -6,6 +6,7 @@
   --primary: #607d8b;
   --secondary: #ffeb3b;
   --text-color: #fff;
+  --gold-color:oklch(0.86 0.1 88.85);
 }
 
 body {
@@ -82,9 +83,8 @@ body {
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(13px);
-  -webkit-backdrop-filter: blur(13px);
+  /* background: rgba(216, 190, 87, 0); */
+  backdrop-filter: blur(8px);
 
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow:
@@ -122,4 +122,8 @@ body {
       rgba(255, 255, 255, 0.3)
     );
   }
+}
+
+.prayers_times_boxes{
+  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
 }

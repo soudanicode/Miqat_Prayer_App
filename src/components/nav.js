@@ -13,7 +13,7 @@ export default function Nav() {
 
   return (
     <>
-      <div className="nav-bar flex justify-evenly  items-center z-50 !pt-2 relative ">
+      <div className="nav-bar w-full flex justify-evenly  items-center z-50 !pt-2 absolute top-4 left-[50%] translate-x-[-50%] ">
         <div className="city-show-card  !w-fit">
           <Button
             className="btn flex gap-2 items-center !pl-2 cursor-pointer "
