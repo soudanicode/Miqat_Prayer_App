@@ -21,7 +21,7 @@ export default function Nav() {
               setShowPopup(true);
             }}
           >
-            <div className="icon text-yellow-500">
+            <div className="icon text-(--gold-color)">
               <PersonPinCircleSharpIcon />
             </div>
             <span className="ciyt">الجزائر</span>

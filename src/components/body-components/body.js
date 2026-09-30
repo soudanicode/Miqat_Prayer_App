@@ -18,9 +18,9 @@ export default function Body() {
     <>
       <div className="body_content z-999 h-[400px] flex flex-col gap-3 justify-evenly  ">
         <div className="display_time_card  flex justify-evenly items-start p-2 ">
-          <RemainingTime />
-          <DisplayTime className="" />
-          <RemainingTime />
+          <RemainingTime title={"الوقت المتبقي"} time={"20"}  />
+          <DisplayTime />
+          <RemainingTime title={"الشروق"} time={"08:10"} />
         </div>
         <Quotes />
         <div className="prayers_times_boxes gap-1 grid  place-content-around">

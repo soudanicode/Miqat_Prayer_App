@@ -5,8 +5,8 @@ export function TodayWeatherCard() {
   return (
     <>
       <div className="  flex  !mr-2 !rounded-md relative !p-1">
-        <div className="icon_weather justify-center content-center  w-fit">
-          <i className="fa-solid fa-cloud text-yellow-500 text-xl"></i>
+        <div className="icon_weather justify-center content-center text-(--gold-color)   w-fit">
+          <i className="fa-solid fa-cloud text-xl"></i>
         </div>
         <p className="number  font-bold flex  w-fit h-fit absolute -top-2 z-30 -right-5.5" >23°</p>
       </div>
@@ -15,12 +15,12 @@ export function TodayWeatherCard() {
 }
 
 // =======Remining Time Components ======
-export const RemainingTime = () => {
+export const RemainingTime = ({title,time}) => {
   return (
     <>
       <div className=" remaining_time flex flex-col gap-1 items-center justify-center w-[180px] aspect-square !p-2 ">
-        <div className="text-gray-600">الوقت المتبقي</div>
-        <span className="text-3xl font-extrabold text-yellow-400">90د</span>
+        <div className="text-gray-600">{title} </div>
+        <span className="text-3xl font-extrabold text-yellow-400">{time}</span>
       </div>
     </>
   );
@@ -38,7 +38,7 @@ export function DisplayTime() {
         const options = {
           hour: "2-digit", // 'numeric' أو '2-digit'
           minute: "2-digit", // 'numeric' أو '2-digit'
-          hour12: true, // true لنظام 12 ساعة، false لنظام 24 ساعة
+          hour12: false, // true لنظام 12 ساعة، false لنظام 24 ساعة
         };
 
         // استخدام اللغة العربية مع التنسيق المحدد
@@ -52,5 +52,5 @@ export function DisplayTime() {
     }, []);
   }
   Clock();
-  return <p className="text-4xl font-extrabold self-center">{time}</p>;
+  return <p className="text-6xl font-black self-center">{time}</p>;
 }
