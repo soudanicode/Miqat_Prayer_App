@@ -6,7 +6,9 @@
   --primary: #607d8b;
   --secondary: #ffeb3b;
   --text-color: #fff;
-  --gold-color:oklch(0.86 0.1 88.85);
+  --gold-color:oklch(0.69 0.12 75.58);
+  --gold-color-light:oklch(0.86 0.1 88.85);
+  --border-gray:rgba(255, 255, 255, 0.3);
 }
 
 body {
@@ -21,6 +23,7 @@ body,
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  
 }
 code {
   font-family:

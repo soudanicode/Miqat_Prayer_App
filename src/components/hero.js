@@ -9,7 +9,12 @@ import { reducerContext } from "../reducers/main-reducer";
 export default function Hero() {
   const { isShowPopup, setShowpopup } = React.useContext(reducerContext);
   return (
+
     <div className="hero bg-img flex  flex-col gap-3 relative bg-cover hero !mx-auto !my-auto  !p-2 bg-linear-to-r from-slate-500 to-slate-400 w-3xl h-[98svh] justify-center ">
+      <div className="dialog_layer w-full h-full bg-[#423849] flex items-center justify-center z-[1000] absolute left-0 top-0">
+
+      <LocationDialog/>
+      </div>
       <img src="/vecteezy_corn.png " alt="vectore corner"  className="z-[1000] absolute w-20 top-0 left-0"/>
       <img src="/vecteezy_corn.png " alt="vectore corner"  className="z-[1000] absolute w-20 top-0 right-0 rotate-90" />
       <img src="/vecteezy_corn.png " alt="vectore corner"  className="z-[1000] absolute w-20 bottom-0 right-0 rotate-180" />
@@ -24,6 +29,7 @@ export default function Hero() {
       <div className="overlay absolute w-full h-full top-0 left-0 bg-[#000000] opacity-75"></div>
       <Nav></Nav>
       <Body></Body>
+
     </div>
   );
 }

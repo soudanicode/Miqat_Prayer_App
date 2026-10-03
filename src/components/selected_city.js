@@ -10,7 +10,7 @@ import { wilayes } from "../AlgerianWilayes";
 
 export default function SelectCity() {
   return (
-    <Select defaultValue={10} className="bg-slate-500">
+    <Select defaultValue={10} className="">
       {wilayes.map((w) => {
         return (
           <Option key={w.id} value={w.code}>
@@ -72,7 +72,7 @@ const grey = {
 const Button = React.forwardRef(function Button(props, ref) {
   const { ownerState, ...other } = props;
   return (
-    <button type="button" {...other} ref={ref}>
+    <button type="button"  {...other} ref={ref}>
       {other.children}
       <UnfoldMoreRoundedIcon />
     </button>
@@ -86,16 +86,18 @@ Button.propTypes = {
 
 const StyledButton = styled(Button, { shouldForwardProp: () => true })(
   ({ theme }) => `
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 0.9rem;
+  font-family: 'Amiri', sans-serif;
+  font-size: 1rem;
+  font-weight:900;
   box-sizing: border-box;
   min-width: 200px;
   margin-left:0px !important;
   padding-right: 40px;
+  padding-block: 7px !important;
   border-radius: 8px;
   text-align: right;
   line-height: 1.5;
-  border:none 
+  z-index:9999;
   border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
   position: relative;
   box-shadow: 0 2px 4px ${
@@ -104,8 +106,6 @@ const StyledButton = styled(Button, { shouldForwardProp: () => true })(
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 120ms;
-
- 
 
   &.${selectClasses.focusVisible} {
     outline: 0;
@@ -125,8 +125,8 @@ const StyledButton = styled(Button, { shouldForwardProp: () => true })(
 
 const Listbox = styled("ul")(
   ({ theme }) => `
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 0.875rem;
+  font-family: 'Amiri', sans-serif;
+  font-size: 0.9rem;
   box-sizing: border-box;
   padding: 4px;
   margin: 5px 0;
@@ -135,12 +135,12 @@ const Listbox = styled("ul")(
   border-radius: 12px;
   overflow: auto;
   outline: 0;
-  background: #607d8b;  
+  z-index:1000;
+  background: ;  
+  backdrop-filter: blur(20px);
   border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
   color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-  box-shadow: 0 2px 4px ${
-    theme.palette.mode === "dark" ? "rgba(0,0,0, 0.5)" : "rgba(0,0,0, 0.05)"
-  };
+  box-shadow: 0 2px 4px rgba(0,0,0, 0.05);
   
   .closed & {
     opacity: 0;
@@ -195,22 +195,24 @@ AnimatedListbox.propTypes = {
 const Option = styled(BaseOption)(
   ({ theme }) => `
   list-style: none;
+  font-size:0.95  rem;
   padding: 4px;
+  padding-right:6px !important;
   border-radius: 8px;
   cursor: default;
   margin-bottom:4px;
-
+  color:#fff;
   &:last-of-type {
     border-bottom: none;
   }
 
   &.${optionClasses.selected} {
-    background-color: ${theme.palette.mode === "dark" ? blue[900] : blue[100]};
-    color: ${theme.palette.mode === "dark" ? blue[100] : blue[900]};
+    background-color:#ddd;
+    color: blue[900];
   }
 
   &.${optionClasses.highlighted} {
-    background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+    background-color: ;
     color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
   }
 
@@ -219,7 +221,7 @@ const Option = styled(BaseOption)(
   }
   
   &.${optionClasses.highlighted}.${optionClasses.selected} {
-    background-color: ${theme.palette.mode === "dark" ? blue[900] : blue[100]};
+    background-color:#ddd ;
     color: ${theme.palette.mode === "dark" ? blue[100] : blue[900]};
   }
 
@@ -235,5 +237,5 @@ const Option = styled(BaseOption)(
 );
 
 const Popup = styled("div")`
-  z-index: 999;
+  z-index: 9999;
 `;

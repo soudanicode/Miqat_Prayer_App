@@ -25,23 +25,23 @@ export default function LocationDialog() {
   };
 
   return (
-    <div className="dialog w-fit bg-slate-600 !p-4 h-1/2 rounded-md flex flex-col justify-between">
-      <div className="dialog-content flex flex-col gap-4">
-        <Stack direction="row " className=" border-b-2 !pb-1 gap-1">
+    <div className="dialog w-fit glass-card !backdrop-blur-2xl !p-4 h-1/2 rounded-md flex flex-col justify-between">
+      <div className="dialog_content flex flex-col gap-4 " >
+        <Stack direction="column" className="  items-center border-2 rounded-md  border-(--border-gray) !p-2 gap-1" >
           <Stack direction="row-reverse ">
-            <span>حدد موقعك</span>
-            <PushPinIcon className="text-yellow-500" />
+            <span className="text-[1rem]">حدد موقعك</span>
+            <PushPinIcon className="text-amber-200" />
           </Stack>
           <SelectCity />
         </Stack>
-        <Stack className="border-1 border-yellow-600 items-center">
+        <Stack className="border-1 border-(--border-gray) rounded-md items-center">
           <div className="!text-lg !p-4">
             <Button
               loadingPosition="end"
               loadingIndicator={<GpsFixedIcon />}
               className=""
             >
-              <GpsFixedIcon className="text-yellow-400" />
+              <GpsFixedIcon className="text-amber-200" />
             </Button>
             قم بتحديث موقعك تلقائيا
           </div>
@@ -49,10 +49,10 @@ export default function LocationDialog() {
         </Stack>
       </div>
       <Stack direction='row' className="justify-around ">
-        <button onClick={handleClose} className="border !px-2 !py-1 rounded-sm bg-slate-700 text-amber-200 cursor-pointer text-[1rem]">
+        <button onClick={handleClose} className="border !px-2 !py-1 rounded-sm  text-amber-200 cursor-pointer text-[1rem]">
           الغــاء
         </button>
-        <button onClick={handleClose} className="border !px-2 !py-1 rounded-sm bg-slate-700 text-amber-200 cursor-pointer text-[1rem]">موافــق</button>
+        <button onClick={handleClose} className="border !px-2 !py-1 rounded-sm text-amber-200 cursor-pointer text-[1rem]">موافــق</button>
       </Stack>
     </div>
   );
