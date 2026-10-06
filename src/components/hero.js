@@ -7,11 +7,11 @@ import LocationDialog from "./locationDialog";
 import { reducerContext } from "../reducers/main-reducer";
 
 export default function Hero() {
-  const { isShowPopup, setShowpopup } = React.useContext(reducerContext);
+  const { states } = React.useContext(reducerContext);
   return (
 
     <div className="hero bg-img flex  flex-col gap-3 relative bg-cover hero !mx-auto !my-auto  !p-2 bg-linear-to-r from-slate-500 to-slate-400 w-3xl h-[98svh] justify-center ">
-      <div className="dialog_layer w-full h-full bg-[#423849] flex items-center justify-center z-[1000] absolute left-0 top-0">
+      <div className={`dialog_layer w-full h-full bg-[#423849]  items-center justify-center z-[1000] absolute left-0 top-0 ${states.isShowPopup? 'flex':'hidden'}` }>
 
       <LocationDialog/>
       </div>

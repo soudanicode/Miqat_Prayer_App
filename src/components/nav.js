@@ -9,22 +9,20 @@ import { TodayWeatherCard } from "./body-components/card-time-components/display
 import PersonPinCircleSharpIcon from "@mui/icons-material/PersonPinCircleSharp";
 
 export default function Nav() {
-  const { isShowPopup, setShowPopup } = React.useContext(reducerContext);
+  const { states, dispatch } = React.useContext(reducerContext);
 
   return (
     <>
-      <div className="nav-bar w-full flex !z-[9999] justify-evenly  items-center z-50 !pt-2 absolute top-4 left-[50%] translate-x-[-50%] ">
+      <div className="nav-bar w-full flex !z-[9999] justify-evenly  items-center  !pt-2 absolute top-4 left-[50%] translate-x-[-50%] ">
         <div className="city-show-card   !w-fit">
           <Button
             className="btn flex gap-2 items-center !pl-2 cursor-pointer "
-            onClick={() => {
-              setShowPopup(true);
-            }}
+            onClick={() => dispatch({ type: "HANDLE_CLICK_OPEN_DIALOG" })}
           >
             <div className="icon text-(--gold-color)">
               <PersonPinCircleSharpIcon />
             </div>
-            <span className="ciyt">الجزائر</span>
+            <span className="ciyt">{states.selectedWilaya}</span>
           </Button>
         </div>
         <div className="show-date !text-[1.5rem] items-center">
@@ -34,7 +32,7 @@ export default function Nav() {
           </span>
           <span className="gregorian">11 جويلية 2026</span>
         </div>
-        <TodayWeatherCard/>
+        <TodayWeatherCard />
       </div>
     </>
   );
