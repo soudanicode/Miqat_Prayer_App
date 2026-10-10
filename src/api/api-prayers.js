@@ -1,75 +1,72 @@
-import { useEffect ,useContext} from "react";
+import React from "react";
+import { useEffect, createContext } from "react";
+import axios from "axios";
 import { reducerContext } from "../reducers/main-reducer";
-export default function ApiPrayers() {
-  
-  // ===== GET TIMES BY CITY
+
+export function ApiPrayers() {
+  const { states, setStates } = React.useContext(reducerContext);
   const GetPrayerTimesByCity = async (cityName) => {
     try {
-      const response = await fetch(
+      const response = await axios.get(
         `https://api.aladhan.com/v1/timingsByCity?city=${cityName}&country=Algeria&method=3`,
-        {
-          headers: {
-            "Accept-Encoding": "",
-          },
-        },
       );
-
-      const data = await response.json();
-
-      console.log(data.data.timings);
-      return data.data.timings;
+      if (response.data.status == "OK") {
+        const imported_data = response.data.data;
+        console.log("يتم جلب الداتا من خلال المدينة");
+        setStates((prev) => ({ ...prev, prayerData: imported_data }));
+      }
     } catch (error) {
-      console.error("فشل تحميل البيانات, ", error);
-      return null;
+      console.log("Error fetching prayer times:", error);
     }
   };
-  // ===== GET TIMES BY COORDS
-  const GetPrayerTimesByCoords = async (latitude, longitude) => {
-    try {
-      const response = await fetch(
-        `https://api.aladhan.com/v1/timings/12-09-2026?latitude=${latitude}&longitude=${longitude}&method=3`,
-        {
-          headers: {
-            "Accept-Encoding": "",
-          },
-        },
-      );
-      const data = await response.json();
-      console.log(data.data.timings);
-      return data;
-    } catch (error) {
-      console.error("Error fetching prayer times By COORDS:", error);
-    }
-  };
-  // ===== USE GEOLOCATION
-  const Geolocation = () => {
-    const successCallback = (position) => {
-      const latitude = position.coords.latitude;
-      const longitude = position.coords.longitude;
-     
-        GetPrayerTimesByCoords(latitude, longitude);
-      
+  
 
-      console.log("تم منح الاذن لتحديد الموقع تلقائيا");
+  useEffect(() => {
+    const Geolocation = () => {
+      const successCallback = (position) => {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
 
-      //   const defaultAutoWilaya = algerianWilayas.find(w => w.id === 16); // الجزائر العاصمة
+        // GetPrayerTimesByCoords(latitude, longitude);
 
-      //   setSelectedWilaya(defaultAutoWilaya);
-      //   setIsAutoDetected(true);
-    };
-    const errorCallback = (error) => {
-      const city = "Adrar";
-      GetPrayerTimesByCity(city);
-      console.log("تعذر الحصول على الموقع تلقائياً");
-    };
-    useEffect(() => {
+        console.log("تم منح الاذن لتحديد الموقع تلقائيا");
+        setStates((prev) => ({ ...prev, isAutoDetected: true }));
+      };
+      const errorCallback = (error) => {
+        const city = "Adrar";
+        console.log("لم يتم منح الاذن ");
+        setStates((prev) => ({ ...prev, isAutoDetected: false }));
+        GetPrayerTimesByCity(states.selectedWilaya);
+      };
+
       if ("geolocation" in navigator) {
         navigator.geolocation.getCurrentPosition(
           successCallback,
-          errorCallback | null,
+          errorCallback,
         );
       }
-    }, []);
-  };
+    };
+    Geolocation();
+  }, []);
+  // useEffect(() => {
+  //   if (states.isAutoDetected == false) {
+  //     const GetPrayerTimesByCity = async (cityName) => {
+  //       try {
+  //         const response = await axios.get(
+  //           `https://api.aladhan.com/v1/timingsByCity?city=${cityName}&country=Algeria&method=3`,
+  //         );
+  //         if (response.data.status == "OK") {
+  //           const imported_data = response.data.data;
+  //           console.log("يتم جلب الداتا من خلال المدينة");
+  //           setStates((prev) => ({ ...prev, prayerData: imported_data }));
+  //         }
+  //       } catch (error) {
+  //         console.log("Error fetching prayer times:", error);
+  //       }
+  //     };
+  //     GetPrayerTimesByCity(states.selectedWilaya);
+  //   }
+  // }, []);
 }
-ApiPrayers()
+// ===== GET TIMES BY COORDS
+// ===== USE GEOLOCATION

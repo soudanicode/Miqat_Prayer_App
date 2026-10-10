@@ -15,15 +15,15 @@ import GpsFixedIcon from "@mui/icons-material/GpsFixed";
 import { reducerContext } from "../reducers/main-reducer";
 
 export default function LocationDialog() {
-  const { states, dispatch } = React.useContext(reducerContext);
+  const { states, setStates } = React.useContext(reducerContext);
 
   // const handleClickOpen = () => {
   //   setOpen(true);
   // };
 
-  // const handleClose = () => {
-  //   setOpen(false);
-  // };
+  const handleClose = () => {
+    setStates((prev) => ({ ...prev, isShowPopup: false }));
+  };
 
   return (
     <div className="dialog w-fit glass-card !backdrop-blur-2xl !p-4 h-1/2 rounded-md flex flex-col justify-between">
@@ -54,13 +54,13 @@ export default function LocationDialog() {
       </div>
       <Stack direction="row" className="justify-around ">
         <button
-          onClick={() => dispatch({ type: "handleClickCloseDialog" })}
+          onClick={() => handleClose()}
           className="border !px-2 !py-1 rounded-sm  text-amber-200 cursor-pointer text-[1rem]"
         >
           الغــاء
         </button>
         <button
-          onClick={() => dispatch({ type: "handleClickCloseDialog" })}
+          onClick={() => handleClose()}
           className="border !px-2 !py-1 rounded-sm text-amber-200 cursor-pointer text-[1rem]"
         >
           موافــق

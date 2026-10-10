@@ -9,7 +9,10 @@ import { TodayWeatherCard } from "./body-components/card-time-components/display
 import PersonPinCircleSharpIcon from "@mui/icons-material/PersonPinCircleSharp";
 
 export default function Nav() {
-  const { states, dispatch } = React.useContext(reducerContext);
+  const { states, setStates } = React.useContext(reducerContext);
+  const handleOpen = () => {
+    setStates((prev) => ({ ...prev, isShowPopup: true }));
+  };
 
   return (
     <>
@@ -17,7 +20,7 @@ export default function Nav() {
         <div className="city-show-card   !w-fit">
           <Button
             className="btn flex gap-2 items-center !pl-2 cursor-pointer "
-            onClick={() => dispatch({ type: "HANDLE_CLICK_OPEN_DIALOG" })}
+            onClick={() =>handleOpen()}
           >
             <div className="icon text-(--gold-color)">
               <PersonPinCircleSharpIcon />
