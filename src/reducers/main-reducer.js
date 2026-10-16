@@ -1,11 +1,12 @@
 import { useReducer, useState, useContext, createContext } from "react";
 const statesList = {
-  selectedWilaya: "أدرار",
+  selectedWilaya: "ادرار",
+  nameWilayaFr: "",
   isShowPopup: false,
   prayerData: [],
   errors: "",
   isAutoDetected: false,
-  isloading: false,
+  isLoading: true,
 };
 // export const mainReducer = (state, action) => {
 //   const type = action.type;

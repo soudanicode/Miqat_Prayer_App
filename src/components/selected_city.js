@@ -7,10 +7,24 @@ import UnfoldMoreRoundedIcon from "@mui/icons-material/UnfoldMoreRounded";
 import { CssTransition } from "@mui/base/Transitions";
 import { PopupContext } from "@mui/base/Unstable_Popup";
 import { wilayes } from "../AlgerianWilayes";
+import { reducerContext } from "../reducers/main-reducer";
+import { useContext } from "react";
 
 export default function SelectCity() {
+  const { states, setStates } = useContext(reducerContext);
+
+  const handleChange = (event, newValue) => {
+    if (newValue !== null) {
+      const findSelectedWilaya = wilayes.find((item) => item.id == newValue);
+      setStates((prev) => ({
+        ...prev,
+        selectedWilaya: findSelectedWilaya.ar_name,
+        nameWilayaFr: findSelectedWilaya.name,
+      }));
+    }
+  };
   return (
-    <Select defaultValue={10} className="">
+    <Select defaultValue={16} onChange={handleChange}>
       {wilayes.map((w) => {
         return (
           <Option key={w.id} value={w.code}>
@@ -72,7 +86,7 @@ const grey = {
 const Button = React.forwardRef(function Button(props, ref) {
   const { ownerState, ...other } = props;
   return (
-    <button type="button"  {...other} ref={ref}>
+    <button type="button" {...other} ref={ref}>
       {other.children}
       <UnfoldMoreRoundedIcon />
     </button>
