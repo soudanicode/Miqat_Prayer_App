@@ -1,10 +1,12 @@
 import "./index.css";
 import Hero from "./components/hero";
 import { ApiPrayers } from "./api/api-prayers";
+import ApiWeather from "./api/api-weather";
 function App() {
   return (
     <>
     <ApiPrayers/>
+    <ApiWeather/>
       <div className=" w-screen h-screen content-center">
         <Hero></Hero>
       </div>

@@ -43,8 +43,8 @@ code {
 body {
   width: 100svw;
   height: 100svh;
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: bold;
   color: #fff;
   display: flex;
   align-items: center;

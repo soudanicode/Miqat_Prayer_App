@@ -1,26 +1,31 @@
-import React, { useState, useEffect } from "react";
-import Badge from "@mui/material/Badge";
-
+import React, { useState, useEffect, useContext } from "react";
+import { reducerContext } from "../../../reducers/main-reducer";
 export function TodayWeatherCard() {
+  const { states, setStates } = useContext(reducerContext);
+  let temperature = states.temperature;
+
   return (
     <>
       <div className="  flex  !mr-2 !rounded-md relative !p-1">
         <div className="icon_weather justify-center content-center text-(--gold-color)   w-fit">
           <i className="fa-solid fa-cloud text-xl"></i>
         </div>
-        <p className="number  font-bold flex  w-fit h-fit absolute -top-2 z-30 -right-5.5" >23°</p>
+        <p className="number  font-bold flex  w-fit h-fit absolute -top-2 z-30 -right-5.5">
+          {temperature}°
+        </p>
       </div>
     </>
   );
 }
-
 // =======Remining Time Components ======
-export const RemainingTime = ({title,time}) => {
+export const RemainingTime = ({ title, time }) => {
   return (
     <>
       <div className=" remaining_time flex flex-col gap-1 items-center justify-center w-[180px] aspect-square !p-2 ">
         <div className="text-gray-600">{title} </div>
-        <span className="text-3xl font-extrabold text-yellow-400">{time}</span>
+        <span className="text-3xl font-extrabold text-(--gold-color)">
+          {time}
+        </span>
       </div>
     </>
   );
