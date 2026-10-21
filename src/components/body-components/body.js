@@ -1,31 +1,41 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import Quotes from "./Quotes";
 import { reducerContext } from "../../reducers/main-reducer";
-import {
-  TodayWeatherCard,
-  DisplayTime,
-  RemainingTime,
-} from "./card-time-components/display";
+import { TodayWeatherCard, DisplayTime } from "./card-time-components/display";
 import { PrayerTimesBox } from "./prayer_times_componenet";
+import { RemainingTimeCard } from "./Remaining_tame";
 export default function Body() {
-  const { states, setStates } = useContext(reducerContext);
+  const { states, setStates, nextPrayer } = useContext(reducerContext);
   const timings = states.prayerData.timings;
+  const prayerList = [
+    { name: "الفجر", time: timings?.Fajr },
+    { name: "الظهر", time: timings?.Dhuhr },
+    { name: "العصر", time: timings?.Asr },
+    { name: "المغرب", time: timings?.Maghrib },
+    { name: "العشاء", time: timings?.Isha },
+  ];
+  const isJomaa = states.prayerData.date.hijri.weekday.ar == "الجمعة";
   return (
     <>
       <div className="body_content z-999 h-[400px] flex flex-col gap-3 justify-evenly  ">
-        <div className="display_time_card  flex justify-evenly items-start p-2 ">
-          <RemainingTime title={"الوقت المتبقي"} time={"20"} />
+        <div className="display_time_card  flex justify-evenly items-center p-2 ">
+          <RemainingTimeCard title={"remaining"} />
           <DisplayTime />
-          <RemainingTime title={"الشروق"} time={timings.Sunrise} />
+          <RemainingTimeCard title={"sunrise"} timings={timings.Sunrise} />
         </div>
         <Quotes />
         <div className="prayers_times_boxes gap-1 grid  place-content-around">
-          <PrayerTimesBox prayerName={"الفجر"} azanTime={timings.Fajr} />
-          {/* اضافة تخصيص  ليوم الجمعة */}
-          <PrayerTimesBox prayerName={(states.prayerData.date.hijri.weekday.ar=="الجمعة")?"الجمعة":"الظهر"} azanTime={timings.Dhuhr} />
-          <PrayerTimesBox prayerName={"العصر"} azanTime={timings.Asr} />
-          <PrayerTimesBox prayerName={"المغرب"} azanTime={timings.Maghrib} />
-          <PrayerTimesBox prayerName={"العشاء"} azanTime={timings.Isha} />
+          {prayerList.map((prayer) => {
+            return (
+              <PrayerTimesBox
+                key={prayer.name}
+                prayerName={
+                  prayer.name == "الظهر" && isJomaa ? "الجمعة" : prayer.name
+                }
+                azanTime={prayer.time}
+              />
+            );
+          })}
         </div>
         <Quotes />
       </div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { reducerContext } from "../../../reducers/main-reducer";
 export function TodayWeatherCard() {
   const { states, setStates } = useContext(reducerContext);
+
   let temperature = states.temperature;
 
   return (
@@ -17,45 +18,33 @@ export function TodayWeatherCard() {
     </>
   );
 }
-// =======Remining Time Components ======
-export const RemainingTime = ({ title, time }) => {
-  return (
-    <>
-      <div className=" remaining_time flex flex-col gap-1 items-center justify-center w-[180px] aspect-square !p-2 ">
-        <div className="text-gray-600">{title} </div>
-        <span className="text-3xl font-extrabold text-(--gold-color)">
-          {time}
-        </span>
-      </div>
-    </>
-  );
-};
+
 // =======Display Time Components ======
 
 export function DisplayTime() {
-  const [time, setTime] = useState("");
-  function Clock() {
-    useEffect(() => {
-      const updateTime = () => {
-        const now = new Date();
+  const [currentTime, setCurrentTime] = useState("");
 
-        // إعدادات التنسيق
-        const options = {
-          hour: "2-digit", // 'numeric' أو '2-digit'
-          minute: "2-digit", // 'numeric' أو '2-digit'
-          hour12: false, // true لنظام 12 ساعة، false لنظام 24 ساعة
-        };
+  useEffect(() => {
+    const updateCurrentTime = () => {
+      const now = new Date();
+      // تنسيق الوقت (ساعات ودقائق وثوانٍ حسب رغبتك)
+      const timeString = now.toLocaleTimeString("ar-DZ", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+      setCurrentTime(timeString);
+    };
 
-        // استخدام اللغة العربية مع التنسيق المحدد
-        setTime(now.toLocaleTimeString("ar-DZ", options));
-      };
+    updateCurrentTime(); // تشغيل فوري
+    const timer = setInterval(updateCurrentTime, 1000); // تحديث كل ثانية
 
-      updateTime(); // تحديث فوري عند التحميل
-      const timer = setInterval(updateTime, 1000);
+    return () => clearInterval(timer); // تنظيف الـ Interval عند إزالة المكون
+  }, []);
 
-      return () => clearInterval(timer);
-    }, []);
-  }
-  Clock();
-  return <p className="text-6xl font-black self-center">{time}</p>;
+  return (
+    <div className="text-4xl font-black text-white tracking-widest">
+      {currentTime}
+    </div>
+  );
 }

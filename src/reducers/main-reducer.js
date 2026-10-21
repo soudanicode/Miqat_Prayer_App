@@ -1,7 +1,9 @@
 import { useReducer, useState, useContext, createContext } from "react";
+import { useRemainingTime } from "../components/useRemainingTime";
+
 const statesList = {
-  selectedWilaya: "ادرار",
-  nameWilayaFr: "Adrar",
+  selectedWilaya: "ورقلة",
+  nameWilayaFr: "Ouargla",
   isShowPopup: false,
   prayerData: [],
   handlErrorPrayer: "",
@@ -10,10 +12,10 @@ const statesList = {
   isLoadingPrayerData: true,
   // Weather States ====
   isLoadingWeatherData: true,
-  weatherData:[],
+  weatherData: [],
   temperature: null,
   weatherDescription: "",
-  weatherIcon: "", 
+  weatherIcon: "",
 };
 // export const mainReducer = (state, action) => {
 //   const type = action.type;
@@ -32,7 +34,6 @@ export const reducerContext = createContext();
 export default function ReducerProvider({ children }) {
   // const [states, dispatch] = useReducer(mainReducer, initialState);
   const [states, setStates] = useState(statesList);
-
   return (
     <reducerContext.Provider value={{ states, setStates }}>
       {children}
