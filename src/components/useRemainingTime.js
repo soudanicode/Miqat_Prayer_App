@@ -1,4 +1,4 @@
-import {  useContext } from "react";
+import { useContext } from "react";
 import axios from "axios";
 import { reducerContext } from "../reducers/main-reducer";
 import { useState, useEffect } from "react";
@@ -8,7 +8,6 @@ export function useRemainingTime(prayerTimings) {
   useEffect(() => {
     if (!prayerTimings) return;
 
-    // قائمة الصلوات وأوقاتها حسب ترتيب الـ API
     const prayers = [
       { key: "Fajr", name: "الفجر", time: prayerTimings.Fajr },
       { key: "Sunrise", name: "الشروق", time: prayerTimings.Sunrise },
@@ -29,14 +28,12 @@ export function useRemainingTime(prayerTimings) {
       for (const prayer of prayers) {
         if (!prayer.time) continue;
 
-        // استخراج الساعات والدقائق من نص الوقت (مثال: "12:46" -> hours: 12, minutes: 46)
         const [hours, minutes] = prayer.time.split(":").map(Number);
         const prayerMinutes = hours * 60 + minutes;
 
         // حساب الفارق بالدقائق
         let diff = prayerMinutes - currentMinutes;
 
-        // إذا كانت الصلاة قد مرّت اليوم، يتم حسابها لليوم التالي (افتراضياً ستكون أول صلاة في القائمة غداً)
         if (diff < 0 || (diff === 0 && currentSeconds > 0)) {
           // يمكن معالجة صلاة الفجر ليوم الغد إذا انتهت كل صلوات اليوم
           continue;
@@ -49,10 +46,8 @@ export function useRemainingTime(prayerTimings) {
         }
       }
 
-      // إذا لم يتم العثور على صلاة بقية اليوم (أي بعد العشاء)، فالصلاة القادمة هي "الفجر" لليوم التالي
       if (!targetPrayer && prayers.length > 0) {
         targetPrayer = prayers[0]; // الفجر
-        // حساب الفارق حتى فجر الغد (يمكن تبسيطه أو حسابه بدقة)
       }
 
       if (targetPrayer) {
@@ -68,11 +63,7 @@ export function useRemainingTime(prayerTimings) {
         const minutesLeft = Math.floor((diffSecs % 3600) / 60);
         const secondsLeft = diffSecs % 60;
 
-        // صياغة النص المعروض
-        let remainingString=`${hoursLeft}:${minutesLeft}`;
-        // if (hoursLeft > 0) remainingString += `${hoursLeft}:`;
-        // if (hoursLeft > 0) remainingString += `${hoursLeft}س و `;
-        // remainingString += `${minutesLeft}د`;
+        let remainingString = `${hoursLeft}:${minutesLeft}`;
 
         setNextPrayer({
           name: targetPrayer.name,
@@ -90,4 +81,3 @@ export function useRemainingTime(prayerTimings) {
 
   return nextPrayer;
 }
-
