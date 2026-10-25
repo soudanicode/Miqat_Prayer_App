@@ -8,12 +8,12 @@ import LocationDialog from "./locationDialog";
 import { reducerContext } from "../reducers/main-reducer";
 import { ApiPrayers } from "../api/api-prayers";
 import { LoadingScreen } from "./loadingScreen";
+import CircularProgress from "@mui/material/CircularProgress";
+
 export default function Hero() {
   const { states, setStates } = React.useContext(reducerContext);
   if (states.isLoadingPrayerData) {
-    return (
-      <LoadingScreen/>
-    );
+    return <LoadingScreen />;
   } else {
     return (
       <div className="hero bg-img flex  flex-col gap-3 relative bg-cover hero !mx-auto !my-auto  !p-2 bg-linear-to-r from-slate-500 to-slate-400 w-3xl h-[98svh] justify-center ">
@@ -22,6 +22,7 @@ export default function Hero() {
         >
           <LocationDialog />
         </div>
+
         <img
           src="/vecteezy_corn.png "
           alt="vectore corner"
@@ -42,13 +43,7 @@ export default function Hero() {
           alt="vectore corner"
           className="z-[1000] absolute w-20 bottom-0 left-0 -rotate-90"
         />
-        <div
-          className={
-            "popup-location absolute hidden   top-0 right-0 w-full h-full justify-center items-center  z-40"
-          }
-        >
-          <LocationDialog />
-        </div>
+        
         <div className="overlay absolute w-full h-full top-0 left-0 bg-[#000000] opacity-75"></div>
         <Nav></Nav>
         <Body></Body>

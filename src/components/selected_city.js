@@ -16,10 +16,10 @@ export default function SelectCity() {
   const handleChange = (event, newValue) => {
     if (newValue !== null) {
       const findSelectedWilaya = wilayes.find((item) => item.id == newValue);
+
       setStates((prev) => ({
         ...prev,
-        selectedWilaya: findSelectedWilaya.ar_name,
-        nameWilayaFr: findSelectedWilaya.name,
+        findSelectedWilaya: findSelectedWilaya,
       }));
     }
   };
@@ -205,7 +205,6 @@ const AnimatedListbox = React.forwardRef(function AnimatedListbox(props, ref) {
 AnimatedListbox.propTypes = {
   ownerState: PropTypes.object.isRequired,
 };
-
 const Option = styled(BaseOption)(
   ({ theme }) => `
   list-style: none;

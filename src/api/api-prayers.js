@@ -5,8 +5,10 @@ import { reducerContext } from "../reducers/main-reducer";
 
 export function ApiPrayers() {
   const { states, setStates } = React.useContext(reducerContext);
+  
   useEffect(() => {
     const GetPrayerTimesByCity = async () => {
+      setStates((prev) => ({ ...prev, isLoadingPrayerData: true,isUpdateDataPrayer:true }))
       const cityName = states.nameWilayaFr;
       try {
         const response = await axios.get(
@@ -23,7 +25,7 @@ export function ApiPrayers() {
             "عذراً، حدث خطأ أثناء جلب بيانات أوقات الصلاة. يرجى التحقق من اتصال الإنترنت.",
         }));
       } finally {
-        setStates((prev) => ({ ...prev, isLoadingPrayerData: false }));
+        setStates((prev) => ({ ...prev, isLoadingPrayerData: false ,isUpdateDataPrayer:false}));
       }
     };
     GetPrayerTimesByCity();
