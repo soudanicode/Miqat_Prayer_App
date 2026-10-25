@@ -7,13 +7,12 @@ import Body from "./body-components/body";
 import LocationDialog from "./locationDialog";
 import { reducerContext } from "../reducers/main-reducer";
 import { ApiPrayers } from "../api/api-prayers";
+import { LoadingScreen } from "./loadingScreen";
 export default function Hero() {
   const { states, setStates } = React.useContext(reducerContext);
-  if (states.isLoadingPrayerData == true) {
+  if (states.isLoadingPrayerData) {
     return (
-      <div className="flex justify-center items-center w-full h-full bg-slate-700">
-        <h2 className="text-white">⏲︎ انتظر قليلا.. يجري تحميل البيانات</h2>
-      </div>
+      <LoadingScreen/>
     );
   } else {
     return (

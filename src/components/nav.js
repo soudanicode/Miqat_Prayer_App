@@ -1,5 +1,4 @@
 import React from "react";
-import { useAppProvider } from "../context/app-provider";
 import { reducerContext } from "../reducers/main-reducer";
 import MenuIcon from "@mui/icons-material/Menu";
 import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
@@ -13,11 +12,9 @@ export default function Nav() {
   const handleOpen = () => {
     setStates((prev) => ({ ...prev, isShowPopup: true }));
   };
-  let dateHijri = states.prayerData.date.hijri;
-  let dateGregorian = states.prayerData.date.gregorian;
-  // const menth=dateHijri.menth.ar;
-  // const weekday=dateHijri.weekday.ar;
-  // const year=dateHijri.year;
+  const prayerData = states.prayerData;
+  const dateHijri = prayerData?.date?.hijri;
+  const dateGregorian = prayerData?.date?.gregorian;
 
   return (
     <>
@@ -35,17 +32,17 @@ export default function Nav() {
         </div>
         <div className="show-date !text-[1.5rem] items-center justify-center flex flex-col">
           <span className="date_hijri flex flex-row gap-2 ">
-            <p className="weekday">{dateHijri.weekday.ar}</p>
-            <p className="day">{dateHijri.day}</p>
-            <p className="menth">{dateHijri.month.ar}</p>
-            <p className="year">{dateHijri.year}</p>
+            <p className="weekday">{dateHijri?.weekday.ar}</p>
+            <p className="day">{dateHijri?.day}</p>
+            <p className="menth">{dateHijri?.month.ar}</p>
+            <p className="year">{dateHijri?.year}</p>
           </span>
           {/* <span className="text">
             <DragIndicatorIcon />
           </span> */}
-          <span className="gregorian"> {dateGregorian.date}</span>
+          <span className="gregorian"> {dateGregorian?.date}</span>
         </div>
-        <TodayWeatherCard />
+        {states.weatherdata==true ? <div></div> : <TodayWeatherCard />}
       </div>
     </>
   );

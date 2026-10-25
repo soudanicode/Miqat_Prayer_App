@@ -5,17 +5,17 @@ const statesList = {
   selectedWilaya: "ورقلة",
   nameWilayaFr: "Ouargla",
   isShowPopup: false,
-  prayerData: [],
+  prayerData:null,
   handlErrorPrayer: "",
   handlErrorWeather: "",
   isAutoDetected: false,
   isLoadingPrayerData: true,
   // Weather States ====
   isLoadingWeatherData: true,
-  weatherData: [],
+  weatherData: null,
   temperature: null,
   weatherDescription: "",
-  weatherIcon: "",
+  weatherUrlIcon: "",
 };
 // export const mainReducer = (state, action) => {
 //   const type = action.type;

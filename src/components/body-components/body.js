@@ -14,7 +14,7 @@ export default function Body() {
     { name: "المغرب", time: timings?.Maghrib },
     { name: "العشاء", time: timings?.Isha },
   ];
-  const isJomaa = states.prayerData.date.hijri.weekday.ar == "الجمعة";
+  const isJomaa = states.prayerData?.date.hijri.weekday.ar == "الجمعة";
   return (
     <>
       <div className="body_content z-999 h-[400px] flex flex-col gap-3 justify-evenly  ">

@@ -13,11 +13,11 @@ export default function ApiWeather() {
         );
         if (response.statusText == "OK") {
           const imported_data = await response.data;
-          console.log(imported_data);
-          const weatherIcon = imported_data.weather[0].icon;
+          const iconCode = imported_data?.weather[0]?.icon;
+          const weatherUrlIcon = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
           const weatherDescription = imported_data.weather[0].description;
           const temperature = Math.round(imported_data.main.temp);
-          setStates((prev) => ({ ...prev, weatherIcon: weatherIcon }));
+          setStates((prev) => ({ ...prev, weatherUrlIcon: weatherUrlIcon }));
           setStates((prev) => ({ ...prev, temperature: temperature }));
           setStates((prev) => ({
             ...prev,
@@ -28,10 +28,8 @@ export default function ApiWeather() {
       } catch {
         setStates((prev) => ({
           ...prev,
-          handlErrorWeather:
-            "عذراً,تعذر جلب بيانات الطقس ! .",
+          handlErrorWeather: "عذراً,تعذر جلب بيانات الطقس ! .",
         }));
-        console.log("فشل  تحميل بيانات الطقس");
       } finally {
         setStates((prev) => ({ ...prev, isLoadingWeatherData: false }));
       }
