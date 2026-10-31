@@ -3,5 +3,6 @@
   "window.zoomPerWindow": true,
   "window.zoomLevel": 0.4,
   "editor.tabSize": 3,
-  "editor.mouseWheelZoom": true
+  "editor.mouseWheelZoom": true,
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }

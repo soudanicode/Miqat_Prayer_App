@@ -1,4 +1,4 @@
-import { Stack } from "@mui/material";
+import { Hidden, Stack } from "@mui/material";
 import { useRemainingTime } from "../useRemainingTime";
 import { useContext } from "react";
 import { reducerContext } from "../../reducers/main-reducer";
@@ -10,17 +10,14 @@ export const PrayerTimesBox = ({ prayerName, azanTime, iqamaTime }) => {
   return (
     <>
       <div
-        className={`${isNextPrayer ? " !border-amber-400" : "bg-[#a7875a1a] "}  glass-card rounded-md !p-1 justify-center items-center grid `}
+        className={`${isNextPrayer ? " !border-amber-400" : ""} !px-4 bg-[#a7875a1a] flex  justify-between  text-center sm:${prayerName=="الشروق"?"hidden":"block "}  rounded-full !p-1 w-[250px] sm:w-[170px] `}
       >
         <Stack className=" ">
-          <h2 className="prayer_name text-2xl">{prayerName}</h2>
-          <Stack className="absolute left-1 top-0">
-            <img></img>
-          </Stack>
+          <h2 className="prayer_name ">{prayerName}</h2>
         </Stack>
-        <Stack className="text-2xl font-black italic">
+        <Stack className=" italic">
           <p className="azan_time">{azanTime}</p>
-          <p className="iqama_time">{iqamaTime}</p>
+          {/* <p className="iqama_time">{iqamaTime}</p> */}
         </Stack>
       </div>
     </>

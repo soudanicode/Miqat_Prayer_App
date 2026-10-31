@@ -1,7 +1,6 @@
 import React from "react";
 import { reducerContext } from "../reducers/main-reducer";
-import MenuIcon from "@mui/icons-material/Menu";
-import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
+
 import { Button } from "@mui/base/Button";
 import { TodayWeatherCard } from "./body-components/card-time-components/display";
 
@@ -24,8 +23,8 @@ export default function Nav() {
             className="btn flex gap-2 items-center !pl-2 cursor-pointer "
             onClick={() => handleOpen()}
           >
-            <div className="icon text-(--gold-color)">
-              <PersonPinCircleSharpIcon />
+            <div className="icon text-(--gold-color) ">
+              <PersonPinCircleSharpIcon  className="w-[1.5rem] h-[1.5rem] sm:w-[1.8rem] sm:h-[1.8rem]"/>
             </div>
             <span className="ciyt">{states.selectedWilaya}</span>
           </Button>
@@ -37,9 +36,7 @@ export default function Nav() {
             <p className="menth">{dateHijri?.month.ar}</p>
             <p className="year">{dateHijri?.year}</p>
           </span>
-          {/* <span className="text">
-            <DragIndicatorIcon />
-          </span> */}
+          
           <span className="gregorian"> {dateGregorian?.date}</span>
         </div>
         {states.weatherdata==true ? <div></div> : <TodayWeatherCard />}

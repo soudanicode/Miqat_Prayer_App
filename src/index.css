@@ -6,19 +6,20 @@
   --primary: #607d8b;
   --secondary: #ffeb3b;
   --text-color: #fff;
-  --gold-color:oklch(0.69 0.12 75.58);
-  --gold-color-light:oklch(0.86 0.1 88.85);
-  --border-gray:rgba(255, 255, 255, 0.3);
+  --gold-color: oklch(0.69 0.12 75.58);
+  --gold-color-light: oklch(0.86 0.1 88.85);
+  --border-gray: rgba(255, 255, 255, 0.3);
 }
-loading-btn{
+loading-btn {
   animation: loading-animation infinite forwards;
-  
 }
 @keyframes loading-animation {
-  0%{transform: rotate(0deg);}
-  50%{transform: rotate(90deg);}
-  
-  
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(90deg);
+  }
 }
 
 body {
@@ -33,7 +34,6 @@ body,
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  
 }
 code {
   font-family:
@@ -43,12 +43,18 @@ code {
 body {
   width: 100svw;
   height: 100svh;
-  font-size: 1.3rem;
-  font-weight: bold;
+  font-size: 20px;
+  font-weight: 700;
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+@media (min-width: 40rem) {
+  body {
+    font-size: 24px !important;
+    font-weight: bolder;
+  }
 }
 .bg-img {
   background-image: url(/public/mosque-5.webp);
@@ -89,16 +95,16 @@ body {
       var(--c1);
   background-size: var(--s) var(--s);
 }
-.remaining_time {
+/* .remaining_time {
   background-image: url(/public/vecteezy_circle_51765510.png);
   background-size: cover;
-  background-repeat: no-repeat;
-}
+  background-repeat: no-repeat; */
+/* font-family: fantasy;
+} */
 
 .glass-card {
   /* background: rgba(216, 190, 87, 0); */
   backdrop-filter: blur(8px);
-
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.1),
@@ -137,6 +143,6 @@ body {
   }
 }
 
-.prayers_times_boxes{
-  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+.prayers_times_boxes {
+  /* grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); */
 }

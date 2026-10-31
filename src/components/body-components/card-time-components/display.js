@@ -3,14 +3,14 @@ import { reducerContext } from "../../../reducers/main-reducer";
 export function TodayWeatherCard() {
   const { states, setStates } = useContext(reducerContext);
   let temperature = states.temperature;
-  let weatherUrlIcon=states.weatherUrlIcon;
+  let weatherUrlIcon = states.weatherUrlIcon;
   return (
     <>
       <div className="  flex  !mr-2 !rounded-md relative">
-        <div className="icon_weather justify-center content-center text-(--gold-color)   w-fit">
-          <img src={weatherUrlIcon} className="w-16 h-16"/>
+        <div className="icon_weather justify-center content-center text-(--gold-color)  ">
+          <img src={weatherUrlIcon} className="w-12 h-12 sm:w-14 sm:h-14" />
         </div>
-        <p className="number  font-bold flex  w-fit h-fit absolute -top-0 z-30 -right-4">
+        <p className="number  font-bold flex  w-fit h-fit   z-30 ">
           {temperature}°
         </p>
       </div>
@@ -38,7 +38,7 @@ export function DisplayTime() {
   }, []);
 
   return (
-    <div className="text-4xl font-black text-white tracking-widest">
+    <div className=" font-black text-white tracking-widest">
       {currentTime}
     </div>
   );

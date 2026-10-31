@@ -9,6 +9,7 @@ export default function Body() {
   const timings = states.prayerData.timings;
   const prayerList = [
     { name: "الفجر", time: timings?.Fajr },
+    { name: "الشروق", time: timings?.Sunrise },
     { name: "الظهر", time: timings?.Dhuhr },
     { name: "العصر", time: timings?.Asr },
     { name: "المغرب", time: timings?.Maghrib },
@@ -18,13 +19,13 @@ export default function Body() {
   return (
     <>
       <div className="body_content z-999 h-[400px] flex flex-col gap-3 justify-evenly  ">
-        <div className="display_time_card  flex justify-evenly items-center !p-2 ">
+        <div className="display_time_card  flex justify-evenly  items-center !p-2 ">
           <RemainingTimeCard title={"remaining"} />
           <DisplayTime />
           <RemainingTimeCard title={"sunrise"} timings={timings.Sunrise} />
         </div>
         {/* <Quotes /> */}
-        <div className="prayers_times_boxes gap-1 grid !mt-6 place-content-around">
+        <div className="prayers_times_boxes grid  sm:flex  flex-wrap justify-evenly items-center gap-3 sm:gap-3 ">
           {prayerList.map((prayer) => {
             return (
               <PrayerTimesBox
