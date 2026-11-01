@@ -29,7 +29,7 @@ export default function Nav() {
             <span className="ciyt">{states.selectedWilaya}</span>
           </Button>
         </div>
-        <div className="show-date !text-[1.5rem] items-center justify-center flex flex-col">
+        <div className="show-date items-center justify-center flex flex-col">
           <span className="date_hijri flex flex-row gap-2 ">
             <p className="weekday">{dateHijri?.weekday.ar}</p>
             <p className="day">{dateHijri?.day}</p>

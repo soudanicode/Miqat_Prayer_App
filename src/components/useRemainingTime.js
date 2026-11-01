@@ -61,9 +61,8 @@ export function useRemainingTime(prayerTimings) {
 
         const hoursLeft = Math.floor(diffSecs / 3600);
         const minutesLeft = Math.floor((diffSecs % 3600) / 60);
-        const secondsLeft = diffSecs % 60;
 
-        let remainingString = `${hoursLeft}:${minutesLeft}`;
+        let remainingString = `0${hoursLeft}:${minutesLeft}`;
 
         setNextPrayer({
           name: targetPrayer.name,

@@ -4,9 +4,12 @@ import { reducerContext } from "../../reducers/main-reducer";
 import { TodayWeatherCard, DisplayTime } from "./card-time-components/display";
 import { PrayerTimesBox } from "./prayer_times_componenet";
 import { RemainingTimeCard } from "./Remaining_tame";
+import { useRemainingTime } from "../useRemainingTime";
+
 export default function Body() {
-  const { states, setStates, nextPrayer } = useContext(reducerContext);
+  const { states, } = useContext(reducerContext);
   const timings = states.prayerData.timings;
+  const nextPrayer = useRemainingTime(states.prayerData?.timings);
   const prayerList = [
     { name: "الفجر", time: timings?.Fajr },
     { name: "الشروق", time: timings?.Sunrise },
@@ -26,6 +29,7 @@ export default function Body() {
         </div>
         {/* <Quotes /> */}
         <div className="prayers_times_boxes grid  sm:flex  flex-wrap justify-evenly items-center gap-3 sm:gap-3 ">
+          
           {prayerList.map((prayer) => {
             return (
               <PrayerTimesBox
@@ -34,6 +38,7 @@ export default function Body() {
                   prayer.name == "الظهر" && isJomaa ? "الجمعة" : prayer.name
                 }
                 azanTime={prayer.time}
+                restTime={nextPrayer.remaining}
               />
             );
           })}

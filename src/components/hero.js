@@ -12,7 +12,7 @@ export default function Hero() {
     return <LoadingScreen />;
   } else {
     return (
-      <div className="hero  flex  flex-col gap-3 relative bg-cover hero !mx-auto !my-auto  !p-[0.5rem]  sm:!p-4 w-full md:w-[50rem] h-[100svh] justify-center ">
+      <div className="hero  flex  flex-col gap-3 relative  hero !mx-auto !my-auto  !p-[0.5rem]  sm:!p-4 w-full md:w-[50rem] h-[100svh] justify-center ">
         <div
           className={`dialog_layer w-full h-full bg-[#423849]  items-center justify-center z-[1000] absolute left-0 top-0 ${states.isShowPopup ? "flex" : "hidden"}`}
         >
