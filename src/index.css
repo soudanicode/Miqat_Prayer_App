@@ -22,13 +22,7 @@ loading-btn {
   }
 }
 
-body {
-  margin: 0;
-  font-family: "Amiri", sans-serif;
-  font-style: normal;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+
 body,
 * {
   margin: 0;
@@ -41,6 +35,10 @@ code {
 }
 
 body {
+  font-family: "Amiri", sans-serif;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   width: 100svw;
   height: 100svh;
   font-size: 20px;
@@ -56,77 +54,15 @@ body {
     font-weight: 900;
   }
 }
-.bg-img {
-  background-image: url(/public/mosque-5.webp);
-  background-size: cover;
-}
+
 
 /* =====  */
 .show-popup {
   display: flex;
 }
 
-/*  */
-/* HTML: <div class="cloud"></div> */
-
-.html {
-  --s: 172px; /* control the size*/
-  --c1: #f7e4a1;
-  --c2: #05057e;
-
-  --_g:
-    var(--c1) 0% 5%, var(--c2) 6% 15%, var(--c1) 16% 25%, var(--c2) 26% 35%,
-    var(--c1) 36% 45%, var(--c2) 46% 55%, var(--c1) 56% 65%, var(--c2) 66% 75%,
-    var(--c1) 76% 85%, var(--c2) 86% 95%, #0000 96%;
-  background:
-    radial-gradient(50% 50% at 100% 0, var(--_g)),
-    radial-gradient(50% 50% at 0 100%, var(--_g)),
-    radial-gradient(50% 50%, var(--_g)),
-    radial-gradient(50% 50%, var(--_g)) calc(var(--s) / 2) calc(var(--s) / 2)
-      var(--c1);
-  background-size: var(--s) var(--s);
-}
 
 
-.glass-card {
-  /* background: rgba(216, 190, 87, 0); */
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 0px 0px rgba(255, 255, 255, 0);
-  position: relative;
-  overflow: hidden;
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.8),
-      transparent
-    );
-  }
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 100%;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.9),
-      transparent,
-      rgba(255, 255, 255, 0.3)
-    );
-  }
-}
+
 
 
