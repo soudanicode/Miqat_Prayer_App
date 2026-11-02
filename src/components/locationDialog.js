@@ -2,9 +2,14 @@ import * as React from "react";
 import SelectCity from "./selected_city";
 import { Stack } from "@mui/material";
 import { reducerContext } from "../reducers/main-reducer";
+import { wilayes } from "../AlgerianWilayes";
+
 export default function LocationDialog() {
   const { states, setStates } = React.useContext(reducerContext);
   const findSelectedWilaya = states.findSelectedWilaya;
+  const currentSelectedWilaya = wilayes.find(
+    (wilaya) => wilaya.name === states.nameWilayaFr,
+  );
   const handleOk = () => {
     setStates((prev) => ({
       ...prev,
@@ -18,7 +23,7 @@ export default function LocationDialog() {
     setStates((prev) => ({
       ...prev,
       isShowPopup: false,
-      findSelectedWilaya: {},
+      findSelectedWilaya: currentSelectedWilaya,
     }));
   };
   return (

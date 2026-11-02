@@ -16,7 +16,6 @@ export default function SelectCity() {
   const handleChange = (event, newValue) => {
     if (newValue !== null) {
       const findSelectedWilaya = wilayes.find((item) => item.id == newValue);
-
       setStates((prev) => ({
         ...prev,
         findSelectedWilaya: findSelectedWilaya,

@@ -23,10 +23,10 @@ export default function Nav() {
             className="btn flex  max-[426px]:flex-col gap-2 max-[426px]:gap-1 items-center !pl-2 max-[426px]:!pl-0 cursor-pointer  "
             onClick={() => handleOpen()}
           >
-            <div className="icon text-(--gold-color) ">
+            <div className="icon text-(--gold-color) cursor-pointer ">
               <PersonPinCircleSharpIcon  className="w-[1.5rem] h-[1.5rem] sm:!w-[1.8rem] sm:!h-[1.8rem]"/>
-            </div>
-            <span className="ciyt">{states.selectedWilaya}</span>
+            </div >
+            <span className="ciyt" onClick={() => handleOpen()}>{states.selectedWilaya} </span>
           </Button>
         </div>
         <div className="show-date items-center justify-center flex flex-col max-[426px]:self-start">

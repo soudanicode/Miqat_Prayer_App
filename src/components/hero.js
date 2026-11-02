@@ -38,8 +38,7 @@ export default function Hero() {
           alt="vectore corner"
           className="z-[1000] absolute w-20 bottom-0 left-0 -rotate-90"
         />
-
-        <div className="overlay absolute w-full h-full top-0 left-0 bg-[#000000] opacity-75"></div>
+        <div className="overlay absolute  w-full md:w-[50rem] h-[100svh]  top-0 left-0 bg-[#000000] opacity-75 "></div>
         <Nav></Nav>
         <Body></Body>
       </div>
