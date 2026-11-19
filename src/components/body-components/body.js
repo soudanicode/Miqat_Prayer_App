@@ -27,7 +27,7 @@ export default function Body() {
           <DisplayTime />
           <RemainingTimeCard title={"sunrise"} timings={timings.Sunrise} />
         </div>
-        {/* <Quotes /> */}
+        <Quotes />
         <div className="prayers_times_boxes grid  sm:flex  flex-wrap justify-evenly items-center gap-3 !pt-3 sm:gap-3 !mb-3">
           
           {prayerList.map((prayer) => {
@@ -43,7 +43,7 @@ export default function Body() {
             );
           })}
         </div>
-        <Quotes />
+        {/* <Quotes /> */}
       </div>
     </>
   );

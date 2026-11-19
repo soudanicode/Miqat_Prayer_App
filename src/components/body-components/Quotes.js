@@ -1,6 +1,9 @@
 export default function Quotes() {
-  return <>
-  <div className=" qoutes !p-2 text-center font-black !py-2">
-« الزهد في الدنيا هو الزهد في الناس ، وأول ذلك زهدك في نفسك » </div>
-  </>;
+  return (
+    <>
+      <div className=" qoutes !px-2 text-center text-orange-300 animate-pulse !py-2">
+        ﴿ إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا ﴾  
+      </div>
+    </>
+  );
 }

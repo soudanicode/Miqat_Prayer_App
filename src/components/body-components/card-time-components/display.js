@@ -6,11 +6,14 @@ export function TodayWeatherCard() {
   let weatherUrlIcon = states.weatherUrlIcon;
   return (
     <>
-      <div className="  flex max-[426px]:flex-col max-[426px]:items-center !mr-2 max-[426px]:!mr-0  !rounded-md ">
-        <div className="icon_weather justify-center content-center text-(--gold-color)  ">
-          <img src={weatherUrlIcon} className="max-[426px]:w-11 max-[426px]:h-11 w-12 h-12 sm:w-14 sm:h-14" />
+      <div className="  flex max-[426px]:flex-col max-[426px]:items-center items-center !mr-2 max-[426px]:!mr-0  !rounded-md ">
+        <div className="icon_weather justify-center content-center " >
+          <img
+            src={weatherUrlIcon}
+            className="max-[426px]:w-11 max-[426px]:h-11 w-12 h-12 sm:w-14 sm:h-14"
+          />
         </div>
-        <p className="number max-[426px]:relativemax-[426px]:items-center relative left-1 w-fit h-fit z-30 max-[426px]:bottom-1">
+        <p className="number max-[426px]:relative max-[426px]:items-center  relative left-1 w-fit h-fit z-30 max-[426px]:bottom-1">
           {temperature}°
         </p>
       </div>
