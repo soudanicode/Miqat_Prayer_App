@@ -9,16 +9,16 @@ const statesList = {
   isShowPopup: false,
   prayerData: null,
   handlErrorPrayer: "",
-  handlErrorWeather: "",
   isAutoDetected: false,
   isLoadingPrayerData: true,
   isUpdateDataPrayer: true,
   // Weather States ====
-  isLoadingWeatherData: true,
-  weatherData: null,
-  temperature: null,
-  weatherDescription: "",
-  weatherUrlIcon: "",
+  // handlErrorWeather: "",
+  // isLoadingWeatherData: true,
+  // weatherData: null,
+  // temperature: null,
+  // weatherDescription: "",
+  // weatherUrlIcon: "",
 };
 
 export const reducerContext = createContext();
