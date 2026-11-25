@@ -12,13 +12,6 @@ const statesList = {
   isAutoDetected: false,
   isLoadingPrayerData: true,
   isUpdateDataPrayer: true,
-  // Weather States ====
-  // handlErrorWeather: "",
-  // isLoadingWeatherData: true,
-  // weatherData: null,
-  // temperature: null,
-  // weatherDescription: "",
-  // weatherUrlIcon: "",
 };
 
 export const reducerContext = createContext();
