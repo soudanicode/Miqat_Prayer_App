@@ -4,14 +4,15 @@ import { reducerContext } from "../../../reducers/main-reducer";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchWeather } from "../../../app_redux/features/weather_slice";
 export function TodayWeatherCard() {
-  const { states, setStates } = useContext(reducerContext);
-
-
+  const { states, setStates } = useContext(reducerContext); // after should remove this line
   // === REDUX ===
-  const weatherStates = useSelector((state) => {return(state.weather)});
+  const weatherStates = useSelector((state) => {
+    return state.weather;
+  });
   const dispatch = useDispatch();
   let temperature = weatherStates.temperature;
   let weatherUrlIcon = weatherStates.weatherUrlIcon;
+  let iconCode = weatherStates.iconCode;
   useEffect(() => {
     dispatch(fetchWeather(states.nameWilayaFr));
   }, []);
@@ -21,6 +22,7 @@ export function TodayWeatherCard() {
         <div className="icon_weather justify-center content-center ">
           <img
             src={weatherUrlIcon}
+            alt={iconCode}
             className="max-[426px]:w-11 max-[426px]:h-11 w-12 h-12 sm:w-14 sm:h-14"
           />
         </div>

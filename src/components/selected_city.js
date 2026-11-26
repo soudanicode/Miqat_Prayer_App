@@ -9,17 +9,20 @@ import { PopupContext } from "@mui/base/Unstable_Popup";
 import { wilayes } from "../AlgerianWilayes";
 import { reducerContext } from "../reducers/main-reducer";
 import { useContext } from "react";
+// Redux
+import { useSelector, useDispatch } from "react-redux";
+import { handleChangeSelectCity } from "../app_redux/features/prayer_slice";
 
 export default function SelectCity() {
-  const { states, setStates } = useContext(reducerContext);
-
+  
+  const prayerStates = useSelector((state) => {
+    return state.prayer;
+  });
+  const dispatch = useDispatch();
   const handleChange = (event, newValue) => {
     if (newValue !== null) {
-      const findSelectedWilaya = wilayes.find((item) => item.id == newValue);
-      setStates((prev) => ({
-        ...prev,
-        findSelectedWilaya: findSelectedWilaya,
-      }));
+      const findCity = wilayes.find((item) => item.id == newValue);
+      dispatch(handleChangeSelectCity(findCity));
     }
   };
   return (

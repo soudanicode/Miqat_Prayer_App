@@ -22,9 +22,10 @@ export const weatherSlice = createSlice({
   initialState: {
     isLoadingWeatherData: true,
     weatherData: {},
+    iconCode:null,
     temperature: null,
     weatherDescription: "",
-    weatherUrlIcon: "",
+    weatherUrlIcon: null,
     erroresWeatherQueries: "",
   },
   reducers: {},

@@ -8,7 +8,7 @@ export function ApiPrayers() {
   
   useEffect(() => {
     const GetPrayerTimesByCity = async () => {
-      setStates((prev) => ({ ...prev, isLoadingPrayerData: true,isUpdateDataPrayer:true }))
+      setStates((prev) => ({ ...prev, isLoadingPrayerData: true}))
       const cityName = states.nameWilayaFr;
       try {
         const response = await axios.get(
@@ -25,7 +25,7 @@ export function ApiPrayers() {
             "عذراً، حدث خطأ أثناء جلب بيانات أوقات الصلاة. يرجى التحقق من اتصال الإنترنت.",
         }));
       } finally {
-        setStates((prev) => ({ ...prev, isLoadingPrayerData: false ,isUpdateDataPrayer:false}));
+        setStates((prev) => ({ ...prev, isLoadingPrayerData: false}));
       }
     };
     GetPrayerTimesByCity();

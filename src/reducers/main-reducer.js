@@ -9,9 +9,7 @@ const statesList = {
   isShowPopup: false,
   prayerData: null,
   handlErrorPrayer: "",
-  isAutoDetected: false,
   isLoadingPrayerData: true,
-  isUpdateDataPrayer: true,
 };
 
 export const reducerContext = createContext();

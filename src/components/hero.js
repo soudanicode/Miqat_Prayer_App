@@ -1,4 +1,5 @@
 import "../index.css";
+import { useEffect } from "react";
 // ----- FILES
 import Nav from "./nav";
 import React from "react";
@@ -6,7 +7,14 @@ import Body from "./body-components/body";
 import LocationDialog from "./locationDialog";
 import { reducerContext } from "../reducers/main-reducer";
 import { LoadingScreen } from "./loadingScreen";
+// REDUX
+import { useDispatch } from "react-redux";
+import { fetchPrayer } from "../app_redux/features/prayer_slice";
 export default function Hero() {
+   const dispatch = useDispatch();
+  useEffect(()=>{
+    dispatch(fetchPrayer())
+  },[])
   const { states } = React.useContext(reducerContext);
   if (states.isLoadingPrayerData) {
     return <LoadingScreen />;
