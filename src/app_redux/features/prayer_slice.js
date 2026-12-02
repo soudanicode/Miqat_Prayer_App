@@ -1,7 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
-
 export const fetchPrayer = createAsyncThunk(
   "fetch_prayer",
   async (cityName) => {
@@ -23,17 +22,16 @@ export const prayerSlice = createSlice({
     prayerData: {},
     erroresPrayerQueries: "",
     isLoadingPrayerData: true,
+    doReloadPage: false,
   },
   reducers: {
     handleChangeSelectCity: (state, action) => {
-      console.log("ee", action.payload);
-      state.findSelectedWilaya.push = action.payload;
+      state.findSelectedWilaya = action.payload;
     },
-     showPopup: (state, action) => {
-       console.log("ok");
-       state.isShowPopup = true;
-     },
-    updateCity: (state, action) => {
+    showPopup: (state) => {
+      state.isShowPopup = true;
+    },
+    updateCity: (state) => {
       const nameWilayaFr = state.findSelectedWilaya.name;
       const selectedWilaya = state.findSelectedWilaya.ar_name;
       state.isShowPopup = false;
@@ -41,23 +39,27 @@ export const prayerSlice = createSlice({
       state.selectedWilaya = selectedWilaya;
     },
     cancelUpdateCity: (state, action) => {
-      console.log("rrrr");
       state.isShowPopup = false;
       state.findSelectedWilaya = action.payload;
+    },
+    reloadPage: (state) => {
+      state.doReloadPage = true;
     },
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchPrayer.pending, (state, action) => {
+      .addCase(fetchPrayer.pending, (state) => {
         state.isLoadingPrayerData = true;
       })
       .addCase(fetchPrayer.fulfilled, (state, action) => {
         state.isLoadingPrayerData = false;
         state.prayerData = action.payload.data;
+        state.doReloadPage = false;
+        state.erroresPrayerQueries = "";
       })
-      .addCase(fetchPrayer.rejected, (states, action) => {
-        states.isLoadingPrayerData = false;
-        states.erroresPrayerQueries = action.error.message;
+      .addCase(fetchPrayer.rejected, (state, action) => {
+        state.isLoadingPrayerData = false;
+        state.erroresPrayerQueries = action.error.message;
       });
   },
 });
@@ -67,5 +69,6 @@ export const {
   showPopup,
   updateCity,
   cancelUpdateCity,
+  reloadPage,
 } = prayerSlice.actions;
 export default prayerSlice.reducer;

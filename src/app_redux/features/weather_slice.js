@@ -41,7 +41,7 @@ export const weatherSlice = createSlice({
         state.weatherDescription = action.payload.weatherDescription;
       })
       .addCase(fetchWeather.rejected, (state, action) => {
-        state.erroresWeatherQueries = action.error.message ?? "لا توجد اخطاء";
+        state.erroresWeatherQueries = action.error.message;
       });
   },
 });

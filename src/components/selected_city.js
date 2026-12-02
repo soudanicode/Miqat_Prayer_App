@@ -7,17 +7,12 @@ import UnfoldMoreRoundedIcon from "@mui/icons-material/UnfoldMoreRounded";
 import { CssTransition } from "@mui/base/Transitions";
 import { PopupContext } from "@mui/base/Unstable_Popup";
 import { wilayes } from "../AlgerianWilayes";
-import { reducerContext } from "../reducers/main-reducer";
-import { useContext } from "react";
+
 // Redux
-import { useSelector, useDispatch } from "react-redux";
+import {  useDispatch } from "react-redux";
 import { handleChangeSelectCity } from "../app_redux/features/prayer_slice";
 
 export default function SelectCity() {
-  
-  const prayerStates = useSelector((state) => {
-    return state.prayer;
-  });
   const dispatch = useDispatch();
   const handleChange = (event, newValue) => {
     if (newValue !== null) {

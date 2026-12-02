@@ -1,21 +1,19 @@
-import React, { useState, useEffect, useContext } from "react";
-import { reducerContext } from "../../../reducers/main-reducer";
+import React, { useState, useEffect } from "react";
 // IMPORT REDUX
-import { useSelector, useDispatch } from "react-redux";
-import { fetchWeather } from "../../../app_redux/features/weather_slice";
+import { useSelector } from "react-redux";
+//==== CARD WEATHER ====
 export function TodayWeatherCard() {
-  const { states, setStates } = useContext(reducerContext); // after should remove this line
   // === REDUX ===
   const weatherStates = useSelector((state) => {
     return state.weather;
   });
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
   let temperature = weatherStates.temperature;
   let weatherUrlIcon = weatherStates.weatherUrlIcon;
   let iconCode = weatherStates.iconCode;
-  useEffect(() => {
-    dispatch(fetchWeather(states.nameWilayaFr));
-  }, []);
+  // useEffect(() => {
+  //   dispatch(fetchWeather(states.nameWilayaFr));
+  // }, []);
   return (
     <>
       <div className="  flex max-[426px]:flex-col max-[426px]:items-center items-center !mr-2 max-[426px]:!mr-0  !rounded-md ">
@@ -46,10 +44,8 @@ export function DisplayTime() {
       });
       setCurrentTime(timeString);
     };
-
     updateCurrentTime();
     const timer = setInterval(updateCurrentTime, 1000);
-
     return () => clearInterval(timer);
   }, []);
 

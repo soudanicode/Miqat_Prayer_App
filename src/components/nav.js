@@ -1,5 +1,3 @@
-import React from "react";
-import { reducerContext } from "../reducers/main-reducer";
 import { Button } from "@mui/base/Button";
 import { TodayWeatherCard } from "./body-components/card-time-components/display";
 import PersonPinCircleSharpIcon from "@mui/icons-material/PersonPinCircleSharp";
@@ -10,21 +8,19 @@ import { showPopup } from "../app_redux/features/prayer_slice";
 export default function Nav() {
   // REDUX
   const prayerStates = useSelector((state) => {
-    return state.prayer
+    return state.prayer;
   });
   const weatherStates = useSelector((state) => {
-    return state.weather
+    return state.weather;
   });
   const dispatch = useDispatch();
-
   // const { states, setStates } = React.useContext(reducerContext);
   const handleOpen = () => {
     dispatch(showPopup());
   };
-  const prayerData=prayerStates.prayerData
+  const prayerData = prayerStates.prayerData;
   const dateHijri = prayerData?.date?.hijri;
   const dateGregorian = prayerData?.date?.gregorian;
-
   return (
     <>
       <div className="nav-bar w-full flex !z-[99] justify-evenly  max-[426px]:items-end items-center  !pt-2 max-[426px]:!pt-0 max-[426px]:self-start absolute top-4 left-[50%] translate-x-[-50%] ">
@@ -34,7 +30,7 @@ export default function Nav() {
               <PersonPinCircleSharpIcon className="w-[1.5rem] h-[1.5rem] sm:!w-[1.8rem] sm:!h-[1.8rem]" />
             </div>
             <span className="ciyt" onClick={() => handleOpen()}>
-              {prayerStates.selectedWilaya}{" "}
+              {prayerStates.selectedWilaya}
             </span>
           </Button>
         </div>
@@ -45,7 +41,6 @@ export default function Nav() {
             <p className="menth">{dateHijri?.month.ar}</p>
             <p className="year">{dateHijri?.year}</p>
           </span>
-
           <span className="gregorian"> {dateGregorian?.date}</span>
         </div>
         {weatherStates.weatherdata == true ? <div></div> : <TodayWeatherCard />}

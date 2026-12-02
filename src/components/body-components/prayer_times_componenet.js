@@ -1,11 +1,14 @@
-import { Hidden, Stack } from "@mui/material";
-import { useRemainingTime } from "../useRemainingTime";
-import { useContext } from "react";
-import { reducerContext } from "../../reducers/main-reducer";
-export const PrayerTimesBox = ({ prayerName, azanTime, restTime }) => {
-  const { states } = useContext(reducerContext);
 
-  const nextPrayer = useRemainingTime(states.prayerData?.timings);
+import { useRemainingTime } from "../useRemainingTime";
+
+import { useSelector } from "react-redux";
+export const PrayerTimesBox = ({ prayerName, azanTime, restTime }) => {
+  // const { states } = useContext(reducerContext);
+  const prayerData = useSelector((state) => {
+    return state.prayer.prayerData;
+  });
+
+  const nextPrayer = useRemainingTime(prayerData.timings);
   let isNextPrayer = nextPrayer.name == prayerName;
   return (
     <>

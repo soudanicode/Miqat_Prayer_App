@@ -1,12 +1,10 @@
 import * as React from "react";
 import SelectCity from "./selected_city";
 import { Stack } from "@mui/material";
-import { reducerContext } from "../reducers/main-reducer";
 import { wilayes } from "../AlgerianWilayes";
 // REDUX====
 import { useSelector, useDispatch } from "react-redux";
 import {
-  showPopup,
   updateCity,
   cancelUpdateCity,
 } from "../app_redux/features/prayer_slice";
@@ -16,18 +14,16 @@ export default function LocationDialog() {
   const prayerState = useSelector((state) => {
     return state.prayer;
   });
-    const dispatch = useDispatch();
-    // ====
-  // const { states, setStates } = React.useContext(reducerContext);
-  // const findSelectedWilaya = states.findSelectedWilaya;
+  const dispatch = useDispatch();
+  // ====
   const currentSelectedWilaya = wilayes.find(
     (wilaya) => wilaya.name === prayerState.nameWilayaFr,
   );
-  const handleOk = () => {
+  const handlUpdateCity = () => {
     dispatch(updateCity());
   };
 
-  const handleClose = () => {
+  const cancelUpdate = () => {
     dispatch(cancelUpdateCity(currentSelectedWilaya));
   };
   return (
@@ -46,13 +42,13 @@ export default function LocationDialog() {
       </div>
       <Stack direction="row" className="justify-around ">
         <button
-          onClick={handleClose}
+          onClick={cancelUpdate}
           className="border !px-2 !py-1 rounded-sm  text-amber-200 cursor-pointer text-[1rem]"
         >
           الغــاء
         </button>
         <button
-          onClick={handleOk}
+          onClick={handlUpdateCity}
           className="border !px-2 !py-1 rounded-sm text-amber-200 cursor-pointer text-[1rem] flex gap-2 items-center"
         >
           <p>تحديث</p>

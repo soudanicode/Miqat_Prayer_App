@@ -3,24 +3,18 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
-import { AppProvider } from "./context/app-provider";
 import { StyledEngineProvider } from "@mui/material/styles";
-import ReducerProvider from "./reducers/main-reducer";
 import { Provider } from "react-redux";
 import { store } from "./app_redux/store";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <AppProvider>
-      <ReducerProvider>
-        <StyledEngineProvider injectFirst>
-          <Provider store={store}>
-            <App />
-          </Provider>
-        </StyledEngineProvider>
-      </ReducerProvider>
-    </AppProvider>
+    <StyledEngineProvider injectFirst>
+      <Provider store={store}>
+        <App />
+      </Provider>
+    </StyledEngineProvider>
   </React.StrictMode>,
 );
 
