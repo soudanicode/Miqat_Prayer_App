@@ -1,15 +1,26 @@
-import React, { useState, useEffect, useContext } from "react";
-import { reducerContext } from "../../../reducers/main-reducer";
+import React, { useState, useEffect } from "react";
+// IMPORT REDUX
+import { useSelector } from "react-redux";
+//==== CARD WEATHER ====
 export function TodayWeatherCard() {
-  const { states, setStates } = useContext(reducerContext);
-  let temperature = states.temperature;
-  let weatherUrlIcon = states.weatherUrlIcon;
+  // === REDUX ===
+  const weatherStates = useSelector((state) => {
+    return state.weather;
+  });
+  // const dispatch = useDispatch();
+  let temperature = weatherStates.temperature;
+  let weatherUrlIcon = weatherStates.weatherUrlIcon;
+  let iconCode = weatherStates.iconCode;
+  // useEffect(() => {
+  //   dispatch(fetchWeather(states.nameWilayaFr));
+  // }, []);
   return (
     <>
       <div className="  flex max-[426px]:flex-col max-[426px]:items-center items-center !mr-2 max-[426px]:!mr-0  !rounded-md ">
-        <div className="icon_weather justify-center content-center " >
+        <div className="icon_weather justify-center content-center ">
           <img
             src={weatherUrlIcon}
+            alt={iconCode}
             className="max-[426px]:w-11 max-[426px]:h-11 w-12 h-12 sm:w-14 sm:h-14"
           />
         </div>
@@ -33,10 +44,8 @@ export function DisplayTime() {
       });
       setCurrentTime(timeString);
     };
-
     updateCurrentTime();
     const timer = setInterval(updateCurrentTime, 1000);
-
     return () => clearInterval(timer);
   }, []);
 

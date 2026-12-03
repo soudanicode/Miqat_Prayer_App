@@ -22,7 +22,6 @@ loading-btn {
   }
 }
 
-
 body,
 * {
   margin: 0;
@@ -55,14 +54,7 @@ body {
   }
 }
 
-
 /* =====  */
 .show-popup {
   display: flex;
 }
-
-
-
-
-
-
