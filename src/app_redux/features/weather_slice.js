@@ -16,7 +16,6 @@ export const fetchWeather = createAsyncThunk(
     return { data, iconCode, weatherUrlIcon, temperature, weatherDescription };
   },
 );
-// ==================
 export const weatherSlice = createSlice({
   name: "weatherStates",
   initialState: {
