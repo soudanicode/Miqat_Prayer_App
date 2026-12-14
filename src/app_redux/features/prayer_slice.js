@@ -1,6 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createAsyncThunk } from "@reduxjs/toolkit";
+
 import axios from "axios";
+// locale storage function
+import { loadFromStorage, saveToStorage } from "../../otils/locale_storage";
+// locale storage function
 export const fetchPrayer = createAsyncThunk(
   "fetch_prayer",
   async (cityName) => {
@@ -11,13 +15,15 @@ export const fetchPrayer = createAsyncThunk(
     return { data };
   },
 );
-
+const defualtDataCity = loadFromStorage("STORAGE_CITY");
+const initialCity = defualtDataCity || { name: "Adrar", ar_name: "أدرار" };
 export const prayerSlice = createSlice({
   name: "PrayerStates",
   initialState: {
-    findSelectedWilaya: {},
-    selectedWilaya: "ورقلة",
-    nameWilayaFr: "Ouargla",
+    findSelectedWilaya: defualtDataCity,
+    nameWilayaFr: initialCity.name,
+    selectedWilaya: initialCity.ar_name,
+
     isShowPopup: false,
     prayerData: {},
     erroresPrayerQueries: "",
@@ -31,12 +37,17 @@ export const prayerSlice = createSlice({
     showPopup: (state) => {
       state.isShowPopup = true;
     },
+    onLunchApp: (state) => {
+      state.nameWilayaFr = defualtDataCity?.name;
+      state.selectedWilaya = defualtDataCity?.ar_name;
+    },
     updateCity: (state) => {
       const nameWilayaFr = state.findSelectedWilaya.name;
       const selectedWilaya = state.findSelectedWilaya.ar_name;
-      state.isShowPopup = false;
       state.nameWilayaFr = nameWilayaFr;
       state.selectedWilaya = selectedWilaya;
+      saveToStorage(state.findSelectedWilaya);
+      state.isShowPopup = false;
     },
     cancelUpdateCity: (state, action) => {
       state.isShowPopup = false;
@@ -70,5 +81,6 @@ export const {
   updateCity,
   cancelUpdateCity,
   reloadPage,
+  onLunchApp,
 } = prayerSlice.actions;
 export default prayerSlice.reducer;
