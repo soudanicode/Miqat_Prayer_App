@@ -9,12 +9,12 @@ import { PopupContext } from "@mui/base/Unstable_Popup";
 import { wilayes } from "../AlgerianWilayes";
 
 // Redux
-import {  useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { handleChangeSelectCity } from "../app_redux/features/prayer_slice";
 
 export default function SelectCity() {
   const dispatch = useDispatch();
-  const handleChange = (event, newValue) => {
+  const handleChange = (newValue) => {
     if (newValue !== null) {
       const findCity = wilayes.find((item) => item.id == newValue);
       dispatch(handleChangeSelectCity(findCity));
