@@ -39,7 +39,7 @@ export default function Hero() {
   }, [selectCity, prayerStates.doReloadPage]);
   if (prayerStates.isLoadingPrayerData) {
     return (
-      <LoadingScreen message={"يتم تحميل البيانات"} typeComponent={"loading"} />
+      <LoadingScreen message={"جاري تحديث مواقيت الصلاة.."} typeComponent={"loading"} />
     );
   } else if (!prayerStates.isLoadingPrayerData & isNetworkError) {
     return <LoadingScreen message={infoNetwork} typeComponent={"network"} />;
@@ -47,7 +47,7 @@ export default function Hero() {
     return (
       <div className="hero  flex  flex-col gap-3 relative  hero !mx-auto !my-auto  !p-[0.5rem]  sm:!p-4 w-full md:w-[50rem] h-[100dvh] justify-center ">
         <div
-          className={`dialog_layer w-full h-full bg-linear-to-t from-slate-700 to-slate-600 items-center justify-center z-[1000] absolute left-0 top-0 ${prayerStates.isShowPopup ? "flex" : "hidden"}`}
+          className={`dialog_layer w-full h-full bg-linear-to-t from-violet-900 to-blue-700 items-center justify-center z-[1000] absolute left-0 top-0 ${prayerStates.isShowPopup ? "flex" : "hidden"}`}
         >
           <LocationDialog />
         </div>
@@ -71,7 +71,7 @@ export default function Hero() {
           alt="vectore corner"
           className="z-[1000] absolute w-20 bottom-0 left-0 -rotate-90"
         />
-        <div className="overlay absolute  w-full md:w-[50rem] h-[100svh]  top-0 left-0  bg-linear-to-t from-slate-800 to-slate-700 "></div>
+        <div className="overlay bg-[url('/background_gradient_2.jpg')] bg-cover bg-center absolute  w-full md:w-[50rem] h-[100svh]  top-0 left-0    "></div>
         <Nav></Nav>
         <Body></Body>
       </div>

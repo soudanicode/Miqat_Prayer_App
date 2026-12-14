@@ -1,4 +1,3 @@
-import * as React from "react";
 import SelectCity from "./selected_city";
 import { Stack } from "@mui/material";
 import { wilayes } from "../AlgerianWilayes";

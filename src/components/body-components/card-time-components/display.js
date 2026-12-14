@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
+import moment from "moment";
 // IMPORT REDUX
 import { useSelector } from "react-redux";
+
 //==== CARD WEATHER ====
 export function TodayWeatherCard() {
   // === REDUX ===
@@ -34,13 +36,8 @@ export function DisplayTime() {
   const [currentTime, setCurrentTime] = useState("");
   useEffect(() => {
     const updateCurrentTime = () => {
-      const now = new Date();
-      const timeString = now.toLocaleTimeString("ar-DZ", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      });
-      setCurrentTime(timeString);
+      const momentTime = moment().format("h:mm:ss");
+      setCurrentTime(momentTime);
     };
     updateCurrentTime();
     const timer = setInterval(updateCurrentTime, 1000);
@@ -48,7 +45,7 @@ export function DisplayTime() {
   }, []);
 
   return (
-    <div className="font-[fangsong] font-black text-white tracking-widest sm:text-3xl text-3xl">
+    <div className="font-[fangsong] font-black text-white tracking-widest sm:text-5xl text-4xl">
       {currentTime}
     </div>
   );

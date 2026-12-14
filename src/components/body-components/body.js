@@ -1,4 +1,3 @@
-import { useContext, useEffect } from "react";
 import Quotes from "./Quotes";
 
 import { DisplayTime } from "./card-time-components/display";
@@ -47,7 +46,6 @@ export default function Body() {
             );
           })}
         </div>
-        {/* <Quotes /> */}
       </div>
     </>
   );

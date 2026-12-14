@@ -26,18 +26,18 @@ export function LoadingScreen(props) {
     dispatch(reloadPage());
   }
   return (
-    <div className=" flex flex-col w-full md:w-[50rem] h-[100svh]  items-center justify-center  gap-4  !mx-auto !my-auto bg-linear-to-t from-slate-800 to-slate-700">
+    <div className=" flex flex-col w-full md:w-[50rem] h-[100svh]  items-center justify-center  gap-4  !mx-auto !my-auto bg-[url('/background_gradient_2.jpg')] bg-cover bg-center">
       {isLoadingComponent ? (
         <CircularProgress size={60} className="text-yellow-500 !text-xl" />
       ) : (
         <WifiOffIcon className="animate-pulse text-yellow-500 !text-3xl " />
       )}
 
-      <p className=" font-medium  tracking-wide ">{message}</p>
+      <p className="   tracking-wide ">{message}</p>
       {isLoadingComponent ? null : (
         <button
-          className=" text-slate-50 text-base  !px-3 !py-2 ring-2 ring-stone-100/50 bg-gray-600 rounded-md cursor-pointer"
-          onClick={()=>handlerReloadPage()}
+          className=" text-base  !px-3 !py-2 ring-2 ring-stone-300/50 bg-linear-to-t from-violet-900 to-violet-800 rounded-md cursor-pointer"
+          onClick={() => handlerReloadPage()}
         >
           أعـد المحاولة
         </button>
