@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 // IMPORT REDUX
 import { useSelector } from "react-redux";
 //==== CARD WEATHER ====
@@ -11,9 +11,7 @@ export function TodayWeatherCard() {
   let temperature = weatherStates.temperature;
   let weatherUrlIcon = weatherStates.weatherUrlIcon;
   let iconCode = weatherStates.iconCode;
-  // useEffect(() => {
-  //   dispatch(fetchWeather(states.nameWilayaFr));
-  // }, []);
+
   return (
     <>
       <div className="  flex max-[426px]:flex-col max-[426px]:items-center items-center !mr-2 max-[426px]:!mr-0  !rounded-md ">
