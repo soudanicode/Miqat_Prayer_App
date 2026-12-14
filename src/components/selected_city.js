@@ -14,7 +14,7 @@ import { handleChangeSelectCity } from "../app_redux/features/prayer_slice";
 
 export default function SelectCity() {
   const dispatch = useDispatch();
-  const handleChange = (newValue) => {
+  const handleChange = (event, newValue) => {
     if (newValue !== null) {
       const findCity = wilayes.find((item) => item.id == newValue);
       dispatch(handleChangeSelectCity(findCity));
