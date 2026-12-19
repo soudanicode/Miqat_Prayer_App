@@ -5,6 +5,9 @@ Built using:
 - React, JavaScript (ES6+)
 - Tailwind CSS
 - APIs
+---
+## Preview
+<img src="./assets/miqat_cover.jpeg" alt="Mawaqit App" width="500" />
 
 ---
 **Designed & Developed with ❤️ by «sdnMostafa»**
