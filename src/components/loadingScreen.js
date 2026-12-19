@@ -16,11 +16,11 @@ export function LoadingScreen(props) {
   const selectCity = prayerStates.nameWilayaFr;
   // REDUX
   const message = props.message;
-  const isLoadingComponent = props.typeComponent == "loading";
+  const isLoadingComponent = props.typeComponent === "loading";
   React.useEffect(() => {
     dispatch(fetchPrayer(selectCity));
     dispatch(fetchWeather(selectCity));
-  }, [selectCity]);
+  }, [dispatch,selectCity]);
 
   function handlerReloadPage() {
     dispatch(reloadPage());
