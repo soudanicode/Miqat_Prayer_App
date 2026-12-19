@@ -22,7 +22,7 @@ export default function Body() {
     { name: "المغرب", time: timings?.Maghrib },
     { name: "العشاء", time: timings?.Isha },
   ];
-  const isJomaa = prayerData?.date?.hijri?.weekday.ar == "الجمعة";
+  const isJomaa = prayerData?.date?.hijri?.weekday.ar === "الجمعة";
   return (
     <>
       <div className="body_content z-999 h-[400px] flex flex-col gap-3 justify-evenly  ">
@@ -38,7 +38,7 @@ export default function Body() {
               <PrayerTimesBox
                 key={prayer.name}
                 prayerName={
-                  prayer.name == "الظهر" && isJomaa ? "الجمعة" : prayer.name
+                  prayer.name === "الظهر" && isJomaa ? "الجمعة" : prayer.name
                 }
                 azanTime={prayer.time}
                 restTime={nextPrayer.remaining}

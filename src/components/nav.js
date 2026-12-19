@@ -14,7 +14,7 @@ export default function Nav() {
     return state.weather;
   });
   const dispatch = useDispatch();
-  // const { states, setStates } = React.useContext(reducerContext);
+  
   const handleOpen = () => {
     dispatch(showPopup());
   };
@@ -46,7 +46,7 @@ export default function Nav() {
           </span>
           <span className="gregorian"> {dateGregorian?.date}</span>
         </div>
-        {weatherStates.weatherdata == true ? <div></div> : <TodayWeatherCard />}
+        {weatherStates.weatherdata === true ? <div></div> : <TodayWeatherCard />}
       </div>
     </>
   );

@@ -1,19 +1,17 @@
-
 import { useRemainingTime } from "../useRemainingTime";
 
 import { useSelector } from "react-redux";
 export const PrayerTimesBox = ({ prayerName, azanTime, restTime }) => {
-  // const { states } = useContext(reducerContext);
   const prayerData = useSelector((state) => {
     return state.prayer.prayerData;
   });
 
   const nextPrayer = useRemainingTime(prayerData.timings);
-  let isNextPrayer = nextPrayer.name == prayerName;
+  let isNextPrayer = nextPrayer.name === prayerName;
   return (
     <>
       <div
-        className={`${isNextPrayer ? "  border-yellow-500 border sm:border-y-0 " : ""} !border-x-1  !px-4 bg-[#a7875a1a] flex  justify-between  text-center sm:${prayerName == "الشروق" ? "hidden" : "block "}  rounded-full !p-1 w-[250px] sm:w-[170px] `}
+        className={`${isNextPrayer ? "  border-yellow-500 border sm:border-y-0 " : ""} !border-x-1  !px-4 bg-[#a7875a1a] flex  justify-between  text-center sm:${prayerName === "الشروق" ? "hidden" : "block "}  rounded-full !p-1 w-[250px] sm:w-[170px] `}
       >
         <h2 className="prayer_name ">{prayerName}</h2>
         {isNextPrayer ? (

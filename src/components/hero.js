@@ -13,35 +13,38 @@ import { fetchPrayer } from "../app_redux/features/prayer_slice";
 import { fetchWeather } from "../app_redux/features/weather_slice";
 
 export default function Hero() {
-  const city = wilayes.find((el) => el.name == "Adrar");
+  const city = wilayes.find((el) => el.name === "Adrar");
   const prayerStates = useSelector((state) => {
     return state.prayer;
   });
 
   const dispatch = useDispatch();
   const selectCity = prayerStates.nameWilayaFr;
-  const isNetworkError = prayerStates.erroresPrayerQueries == "Network Error";
+  const isNetworkError = prayerStates.erroresPrayerQueries === "Network Error";
   const infoNetwork =
-    (prayerStates.erroresPrayerQueries == "Network Error") | "timeout exceeded"
+    (prayerStates.erroresPrayerQueries === "Network Error") | "timeout exceeded"
       ? "تحقق من الاتصال  ثم حاول مجددا"
       : null;
-  const isStorageEmpti = localStorage.getItem("STORAGE_CITY") == null;
+  const isStorageEmpti = localStorage.getItem("STORAGE_CITY") === null;
   //  rerender API FUNCTION
   useEffect(() => {
     if (isStorageEmpti) {
       saveToStorage(city);
     }
-  }, []);
+  }, [city, isStorageEmpti]);
   //
   useEffect(() => {
     dispatch(fetchPrayer(selectCity));
     dispatch(fetchWeather(selectCity));
-  }, [selectCity, prayerStates.doReloadPage]);
+  }, [dispatch, selectCity, prayerStates.doReloadPage]);
   if (prayerStates.isLoadingPrayerData) {
     return (
-      <LoadingScreen message={"جاري تحديث مواقيت الصلاة.."} typeComponent={"loading"} />
+      <LoadingScreen
+        message={"جاري تحديث مواقيت الصلاة.."}
+        typeComponent={"loading"}
+      />
     );
-  } else if (!prayerStates.isLoadingPrayerData & isNetworkError) {
+  } else if (!prayerStates.isLoadingPrayerData && isNetworkError) {
     return <LoadingScreen message={infoNetwork} typeComponent={"network"} />;
   } else {
     return (

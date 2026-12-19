@@ -16,7 +16,7 @@ export default function SelectCity() {
   const dispatch = useDispatch();
   const handleChange = (event, newValue) => {
     if (newValue !== null) {
-      const findCity = wilayes.find((item) => item.id == newValue);
+      const findCity = wilayes.find((item) => item.id === newValue);
       dispatch(handleChangeSelectCity(findCity));
     }
   };
