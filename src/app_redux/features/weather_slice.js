@@ -4,9 +4,9 @@ import axios from "axios";
 export const fetchWeather = createAsyncThunk(
   "fetch_weather",
   async (cityName) => {
-    const appId = process.env.REACT_APP_OPENWEATHER_API_KEY
+    const appId = process.env.APP_OPENWEATHER_API_KEY;
     const response = await axios.get(
-      `https://api.openweathermap.org/data/2.5/weather?q=${cityName},DZ&appid=${appId}&lang=ar&units=metric`,
+      `https://api.openweathermap.org/data/2.5/weather?q=${cityName},DZ&appid=9adad087d4518a0e50d9f9f1849d44ae&lang=ar&units=metric`,
     );
     const data = await response.data;
     const iconCode = data?.weather[0]?.icon;
@@ -21,7 +21,7 @@ export const weatherSlice = createSlice({
   initialState: {
     isLoadingWeatherData: true,
     weatherData: {},
-    iconCode:null,
+    iconCode: null,
     temperature: null,
     weatherDescription: "",
     weatherUrlIcon: null,
