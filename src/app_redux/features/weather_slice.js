@@ -4,7 +4,6 @@ import axios from "axios";
 export const fetchWeather = createAsyncThunk(
   "fetch_weather",
   async (cityName) => {
-    const appId = process.env.APP_OPENWEATHER_API_KEY;
     const response = await axios.get(
       `https://api.openweathermap.org/data/2.5/weather?q=${cityName},DZ&appid=9adad087d4518a0e50d9f9f1849d44ae&lang=ar&units=metric`,
     );
